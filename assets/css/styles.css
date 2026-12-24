@@ -1,0 +1,115 @@
+/* Color variables for consistent Midnight Slate + Radiant Gold branding */
+:root {
+  --bg-slate: #0b0f19;
+  --bg-card: #131a2e;
+  --gold: #f59e0b;
+  --gold-hover: #d97706;
+  --text-muted-custom: #cbd5e1;
+  --border-subtle: rgba(245, 158, 11, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-slate);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Navigation bar styling */
+.site-nav {
+  background-color: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gold-text {
+  color: var(--gold) !important;
+}
+
+.text-light-muted {
+  color: var(--text-muted-custom);
+}
+
+.gold-badge {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--gold);
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.75rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-gold {
+  background-color: var(--gold);
+  color: #0b0f19;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--gold-hover);
+  color: #0b0f19;
+}
+
+.btn-outline-gold {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--gold);
+  color: #0b0f19;
+}
+
+/* Hero profile image */
+.profile-img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+}
+
+.image-fallback {
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 2px dashed var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--text-muted-custom);
+}
+
+/* Project & contact cards */
+.project-card,
+.contact-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.project-thumb {
+  height: 190px;
+  object-fit: cover;
+}
+
+/* Form inputs */
+.custom-input {
+  background-color: #0b0f19;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.custom-input:focus {
+  background-color: #0b0f19;
+  color: #ffffff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
+}
