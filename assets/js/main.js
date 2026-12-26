@@ -1,11 +1,29 @@
 // Wait until the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
+  const introSplash = document.getElementById("introSplash");
   const form = document.getElementById("contactForm");
   const nameInput = document.getElementById("nameInput");
   const emailInput = document.getElementById("emailInput");
   const messageInput = document.getElementById("messageInput");
   const formAlert = document.getElementById("formAlert");
   const yearSpan = document.getElementById("year");
+
+  // Lock scrolling briefly while the ember splash is shown, then fade out
+  if (introSplash) {
+    document.body.classList.add("intro-active");
+
+    const dismissIntro = () => {
+      introSplash.classList.add("is-hidden");
+      document.body.classList.remove("intro-active");
+    };
+
+    const autoDismissTimer = window.setTimeout(dismissIntro, 2200);
+
+    introSplash.addEventListener("click", () => {
+      window.clearTimeout(autoDismissTimer);
+      dismissIntro();
+    });
+  }
 
   // Set current year automatically in the footer
   if (yearSpan) {
