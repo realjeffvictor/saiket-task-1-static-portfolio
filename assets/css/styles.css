@@ -4,6 +4,7 @@
   --bg-card: #131a2e;
   --gold: #f59e0b;
   --gold-hover: #d97706;
+  --ember-core: #ff7b1c;
   --text-muted-custom: #cbd5e1;
   --border-subtle: rgba(245, 158, 11, 0.2);
 }
@@ -16,6 +17,77 @@ body {
   background-color: var(--bg-slate);
   color: #ffffff;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+/* First-page intro overlay */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at center, rgba(245, 158, 11, 0.14) 0%, rgba(11, 15, 25, 0.98) 65%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+  cursor: pointer;
+}
+
+.intro-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Rectangular ember-glow card */
+.ember-rect {
+  padding: 1.35rem 2.75rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid rgba(255, 159, 67, 0.85);
+  background: linear-gradient(145deg, rgba(27, 17, 12, 0.95), rgba(11, 15, 25, 0.96));
+  box-shadow:
+    0 0 18px rgba(245, 158, 11, 0.45),
+    0 0 42px rgba(255, 106, 0, 0.28),
+    inset 0 0 18px rgba(255, 123, 28, 0.22);
+  animation: emberPulse 2.4s ease-in-out infinite alternate;
+}
+
+.ember-title {
+  display: block;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff3d6;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+}
+
+.ember-credit {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted-custom);
+}
+
+@keyframes emberPulse {
+  from {
+    box-shadow:
+      0 0 14px rgba(245, 158, 11, 0.35),
+      0 0 32px rgba(255, 106, 0, 0.2),
+      inset 0 0 14px rgba(255, 123, 28, 0.16);
+  }
+  to {
+    box-shadow:
+      0 0 26px rgba(245, 158, 11, 0.72),
+      0 0 58px rgba(255, 106, 0, 0.42),
+      inset 0 0 24px rgba(255, 123, 28, 0.32);
+  }
 }
 
 /* Navigation bar styling */
