@@ -12,7 +12,7 @@ The root entry page (`index.html`) displays a standalone ember-glow intro featur
 
 - **Intro Entry:** https://realjeffvictor.github.io/saiket-task-1-static-portfolio/
 - **Portfolio Page:** https://realjeffvictor.github.io/saiket-task-1-static-portfolio/portfolio.html
-- **LinkedIn Video Demo:** https://realjeffvictor.github.io/saiket-task-1-static-portfolio/
+- **LinkedIn Video Demo:** https://lnkd.in/p/emeUu6TY
 
 ## Features
 
