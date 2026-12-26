@@ -1,37 +1,27 @@
-// Wait until the intro page DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   const introStage = document.getElementById("introStage");
-  const targetUrl = "index.html";
-  let isNavigating = false;
+  const destination = "portfolio.html";
+  let leaving = false;
 
-  // Fade out the standalone page, then navigate to the portfolio
-  const goToPortfolio = () => {
-    if (isNavigating) return;
-    isNavigating = true;
+  const openPortfolio = () => {
+    if (leaving) return;
+    leaving = true;
 
     if (introStage) {
       introStage.classList.add("is-fading");
     }
 
     window.setTimeout(() => {
-      window.location.assign(targetUrl);
-    }, 550);
+      window.location.replace(destination);
+    }, 650);
   };
 
-  // Auto-transition after a brief pause so the ember glow reads clearly
-  const autoTimer = window.setTimeout(goToPortfolio, 2200);
+  // Stay visible for ~2.6s, then fade out into portfolio.html
+  const timer = window.setTimeout(openPortfolio, 2600);
 
-  // Allow clicking anywhere or pressing Enter/Space to enter immediately
+  // Allow tap/click to skip straight into the fade transition
   document.addEventListener("click", () => {
-    window.clearTimeout(autoTimer);
-    goToPortfolio();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      window.clearTimeout(autoTimer);
-      goToPortfolio();
-    }
+    window.clearTimeout(timer);
+    openPortfolio();
   });
 });
